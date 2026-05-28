@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ───────────────────────────────────────────────────────── */
+:root {
+  --surface-950: #05070f;
+  --surface-900: #0b0e1a;
+  --surface-800: #111527;
+  --surface-700: #1a1f35;
+  --brand-500: #6175f6;
+  --brand-600: #4a57ea;
+}
+
+/* ─── Base Styles ─────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface-950);
+  color: #e0e9ff;
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Custom Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #242a45;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3c45d0;
+}
+
+/* ─── Utility Classes ─────────────────────────────────────────────────────── */
+@layer components {
+  .glass-panel {
+    @apply bg-surface-800/60 backdrop-blur-sm border border-surface-700/50;
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-700 text-white font-medium px-5 py-2.5 rounded-xl
+           transition-all duration-200 flex items-center gap-2 disabled:opacity-50
+           disabled:cursor-not-allowed active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-700 hover:bg-surface-600 text-brand-200 font-medium px-5 py-2.5 
+           rounded-xl transition-all duration-200 flex items-center gap-2 border 
+           border-surface-600 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full bg-surface-800 border border-surface-700 text-white placeholder-slate-500
+           rounded-xl px-4 py-3 text-sm outline-none transition-all duration-200
+           focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20;
+  }
+
+  .card {
+    @apply bg-surface-800 border border-surface-700 rounded-2xl p-5;
+  }
+
+  .tag {
+    @apply text-xs font-mono px-2.5 py-1 rounded-full bg-surface-700 text-brand-300 
+           border border-surface-600;
+  }
+}
+
+/* ─── Noise Texture Overlay ───────────────────────────────────────────────── */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ─── Chat Message Prose ──────────────────────────────────────────────────── */
+.message-content p {
+  margin-bottom: 0.5rem;
+}
+
+.message-content ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.message-content ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.message-content code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8em;
+  background: rgba(97, 117, 246, 0.15);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  color: #a5bffd;
+}
+
+/* ─── Gradient Mesh Background ────────────────────────────────────────────── */
+.gradient-mesh {
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(74, 87, 234, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(34, 211, 238, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(97, 117, 246, 0.06) 0%, transparent 50%);
+}
+
+/* ─── Typing Animation ────────────────────────────────────────────────────── */
+.typing-dot {
+  animation: bounce 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
